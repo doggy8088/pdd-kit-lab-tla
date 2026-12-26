@@ -1,0 +1,7 @@
+$ pdd-kit tool tla tlc Refund.tla
+COUNTEREXAMPLE: invariant NeverOverRefund is violated, by this trace:
+  1. Initial predicate: state = [A |-> "new", B |-> "new"], paidOut = 0, remaining = 100
+  2. Check (line 15, col 3 to line 18, col 37 of module Refund): state = [A |-> "checked", B |-> "new"], paidOut = 0, remaining = 100
+  3. Check (line 15, col 3 to line 18, col 37 of module Refund): state = [A |-> "checked", B |-> "checked"], paidOut = 0, remaining = 100
+  4. Pay (line 22, col 3 to line 25, col 42 of module Refund): state = [A |-> "done", B |-> "checked"], paidOut = 100, remaining = 0
+  5. Pay (line 22, col 3 to line 25, col 42 of module Refund): state = [A |-> "done", B |-> "done"], paidOut = 200, remaining = 0
