@@ -1,0 +1,3 @@
+$ pdd-kit tool tla tlc Refund.tla
+UNCHECKED, never proven:
+  - the configuration names no invariant and no property and deadlock checking is off, so TLC checked nothing

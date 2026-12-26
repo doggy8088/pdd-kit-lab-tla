@@ -1,0 +1,76 @@
+{
+  "setup": "",
+  "steps": [
+    {
+      "tag": "step-0-start",
+      "title": "起點，沒有規則的退款模型",
+      "run": [
+        {
+          "cmd": "pdd-kit tool tla tlc Refund.tla",
+          "match": "UNCHECKED",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "step-1-add-invariant",
+      "title": "指定規則，找到重複退款",
+      "run": [
+        {
+          "cmd": "pdd-kit tool tla tlc Refund.tla",
+          "match": "COUNTEREXAMPLE",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "step-2-atomic-refund",
+      "title": "把檢查與扣款合成一步",
+      "run": [
+        {
+          "cmd": "pdd-kit tool tla tlc Refund.tla",
+          "match": "PASS",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "step-3-more-cases",
+      "title": "加入部分退款與拒絕",
+      "run": [
+        {
+          "cmd": "pdd-kit tool tla tlc Refund.tla",
+          "match": "PASS",
+          "fails": false
+        }
+      ]
+    },
+    {
+      "tag": "step-4-replay-in-code",
+      "title": "在程式裡重現反例",
+      "run": [
+        {
+          "cmd": "node --test test/refund.test.mjs",
+          "match": "實際退了 200 元",
+          "fails": true
+        }
+      ]
+    },
+    {
+      "tag": "step-5-conditional-update",
+      "title": "用條件式更新避免重複退款",
+      "run": [
+        {
+          "cmd": "node --test test/refund.test.mjs",
+          "match": "✔ 顧客連按兩次退款，只會退一次",
+          "fails": false
+        },
+        {
+          "cmd": "pdd-kit tool tla tlc Refund.tla",
+          "match": "PASS",
+          "fails": false
+        }
+      ]
+    }
+  ]
+}
