@@ -1,0 +1,2 @@
+$ pdd-kit tool tla tlc Refund.tla
+PASS: TLC explored all 3 distinct reachable states (3 generated, depth 2) and found no violation. This holds for the configuration's constants and constraints only.
