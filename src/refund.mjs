@@ -12,11 +12,12 @@ export const refundedOf = db => db.prepare('SELECT refunded FROM payment').get()
 
 /** 退款：核准回傳 true，餘額不足回傳 false。gateway 代表呼叫金流公司。 */
 export async function refund(db, amount, gateway) {
-  // 對應模型的 Check：先檢查餘額。
-  const { remaining } = db.prepare('SELECT balance - refunded AS remaining FROM payment').get();
-  if (amount > remaining) return false;
+  // 對應模型的 Refund：檢查與扣款在同一個 UPDATE 完成。
+  const { changes } = db
+    .prepare('UPDATE payment SET refunded = refunded + ? WHERE balance - refunded >= ?')
+    .run(amount, amount);
+  // 對應模型的 Reject：沒有更新任何資料，就是餘額不足。
+  if (changes === 0) return false;
   await gateway(amount);
-  // 對應模型的 Pay：之後才扣款。
-  db.prepare('UPDATE payment SET refunded = refunded + ?').run(amount);
   return true;
 }

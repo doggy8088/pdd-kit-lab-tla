@@ -1,0 +1,6 @@
+$ node --test test/refund.test.mjs
+✔ 顧客連按兩次退款，只會退一次
+✔ 可以分次退款，直到餘額用完
+
+$ pdd-kit tool tla tlc Refund.tla
+PASS: TLC explored all 56 distinct reachable states (145 generated, depth 4) and found no violation. This holds for the configuration's constants and constraints only.
